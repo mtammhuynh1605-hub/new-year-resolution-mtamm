@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Huỳnh Minh Tâm • GSA Treasure Map</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <link rel="stylesheet" href="./challenge1.css" />
+    <script defer src="./challenge1.js"></script>
+  </head>
+
+  <body>
+    <!-- Background Music -->
+    <audio id="bgm" src="./insomnia.mp3" loop preload="auto"></audio>
+    <!-- NAV -->
+     <!-- WELCOME OVERLAY -->
+<div class="welcome" id="welcome" role="dialog" aria-modal="true">
+  <div class="welcome__bg" aria-hidden="true">
+    <div class="welcome__blob a"></div>
+    <div class="welcome__blob b"></div>
+    <div class="welcome__blob c"></div>
+    <div class="welcome__grid"></div>
+  </div>
+
+  <div class="welcome__card tilt">
+    <div class="welcome__top">
+      <div class="welcome__logo" aria-hidden="true"></div>
+      <div class="welcome__meta">
+        <b>GSA Treasure Map</b>
+        <span>After Tết → GSA Glow-up • Week Autoplay • Map-first</span>
+      </div>
+    </div>
+
+    <h1 class="welcome__title">
+      Welcome, <span class="gradText">Huỳnh Minh Tâm</span> ✨
+    </h1>
+
+    <p class="welcome__desc">
+      Sẵn sàng biến mục tiêu năm mới thành <b>Treasure Map</b> chưa?
+      Bấm <b>READY</b> để vào map chính.
+    </p>
+
+    <div class="welcome__stats">
+      <div class="wstat">
+        <b id="wStatWeeks">4</b>
+        <span>Weeks</span>
+      </div>
+      <div class="wstat">
+        <b id="wStatTasks">12</b>
+        <span>Tasks</span>
+      </div>
+      <div class="wstat">
+        <b>💎</b>
+        <span>Glow Points</span>
+      </div>
+    </div>
+
+    <div class="welcome__actions">
+      <button class="btn btn--primary" id="readyBtn">READY → Enter Quest</button>
+      <button class="btn btn--secondary" id="peekBtn">Peek Map</button>
+    </div>
+
+    <div class="welcome__hint">
+      Tip: tick tasks để tăng progress • trạng thái lưu trong trình duyệt
+    </div>
+  </div>
+</div>
+    <header class="nav">
+      <div class="nav__inner">
+        <div class="nav__brand">
+          <div class="nav__logo" aria-hidden="true"></div>
+          <div class="nav__text">
+            <b>GSA Treasure Map</b>
+            <span>Gen Z • Week Autoplay • Map-first</span>
+          </div>
+        </div>
+
+        <div class="nav__actions">
+          <a class="btn btn--ghost btn--sm" href="#intro">Intro</a>
+          <a class="btn btn--ghost btn--sm" href="#quest">Map</a>
+        
+          </button>
+      
+          <button class="btn btn--sm btn--ghost" id="resetBtn">Reset</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- INTRO / LANDING -->
+    <main class="wrap">
+      <section id="intro" class="intro">
+        <div class="intro__bg" aria-hidden="true">
+          <div class="blob blob--a"></div>
+          <div class="blob blob--b"></div>
+          <div class="blob blob--c"></div>
+          <div class="gridNoise"></div>
+        </div>
+
+        <div class="intro__content tilt">
+          <div class="pillRow">
+            <span class="pill pill--shimmer">Google Student Ambassador</span>
+            <span class="pill">Marketer</span>
+            <span class="pill">Swinburne • Year 2</span>
+          </div>
+
+          <h1 class="intro__title">
+            Huỳnh <span class="gradText">Minh Tâm</span>
+          </h1>
+
+          <p class="intro__sub">
+            Mình biến mục tiêu năm mới thành <b>Treasure Map</b> để “vượt ải”
+            từng tuần: nhìn thấy tiến độ, có checklist rõ ràng, và có proof để
+            đăng public.
+          </p>
+
+          <div class="intro__cta">
+            <button class="btn btn--primary" id="goMapBtn">
+              Enter Quest Map →
+            </button>
+            <button class="btn btn--secondary" id="playAllBtn">
+              Play All Weeks ▶
+            </button>
+            <button class="btn btn--ghost" id="copyCaptionBtn">
+              Copy Caption
+            </button>
+          </div>
+
+          <div class="miniLine">
+            <span class="dotLive"></span>
+            <span id="typeLine" class="typeLine"
+              >Mission 3 • Challenge 1 • After Tết → GSA Glow-up</span
+            >
+          </div>
+
+          <div class="scrollHint">
+            <span>Scroll to discover</span>
+            <span class="arrow">↓</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUEST / MAP -->
+      <section id="quest" class="grid">
+        <!-- MAP CARD -->
+        <div class="card">
+          <div class="card__head">
+            <div class="card__left">
+              <b>Treasure Map • After Tết → GSA Glow-up</b>
+              <span
+                >Click 1 WEEK → autoplay chạy qua các week còn lại & hiện việc
+                cần làm.</span
+              >
+            </div>
+
+            <div class="card__right">
+              <div class="progress" title="Progress (tick tasks)">
+                <span>Progress</span>
+                <div class="bar"><i id="barFill"></i></div>
+                <b id="barText">0%</b>
+              </div>
+            </div>
+          </div>
+
+          <div class="mapWrap" id="mapWrap">
+            <svg
+              class="mapSvg"
+              viewBox="0 0 1000 520"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="gradProg" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="rgba(251,113,133,.95)" />
+                  <stop offset="45%" stop-color="rgba(124,58,237,.95)" />
+                  <stop offset="70%" stop-color="rgba(96,165,250,.90)" />
+                  <stop offset="100%" stop-color="rgba(34,197,94,.90)" />
+                </linearGradient>
+              </defs>
+
+              <path
+                id="trailGlow"
+                d="M 90 430
+                 C 210 330, 280 470, 410 380
+                 S 570 250, 650 320
+                 S 790 460, 870 350
+                 S 950 250, 930 140"
+              />
+
+              <path
+                id="trailDash"
+                d="M 90 430
+                 C 210 330, 280 470, 410 380
+                 S 570 250, 650 320
+                 S 790 460, 870 350
+                 S 950 250, 930 140"
+              />
+
+              <path
+                id="trailProg"
+                d="M 90 430
+                 C 210 330, 280 470, 410 380
+                 S 570 250, 650 320
+                 S 790 460, 870 350
+                 S 950 250, 930 140"
+              />
+            </svg>
+
+            <div class="nodes" id="nodes"></div>
+          </div>
+
+          <div class="weeks" id="weeks"></div>
+
+          <div class="card__foot">
+            <span class="note">
+              Tip: Tick tasks để tăng progress. Trạng thái lưu trong trình duyệt
+              (localStorage).
+            </span>
+          </div>
+        </div>
+
+        <!-- SIDE PANEL -->
+        <aside class="card panel tilt">
+          <h2 id="panelTitle">Chọn 1 WEEK để bắt đầu ✨</h2>
+          <p id="panelDesc">
+            Web sẽ autoplay highlight các week tiếp theo và hiển thị việc bạn
+            cần làm cho từng week.
+          </p>
+
+          <div class="taskCard">
+            <div class="taskHead">
+              <div>
+                <p class="title" id="weekTitle">—</p>
+                <p class="sub" id="weekSub">—</p>
+              </div>
+              <span class="badge" id="weekBadge">READY</span>
+            </div>
+
+            <div class="tasks" id="taskList"></div>
+
+            <div class="panelBtns">
+              <button class="btn btn--sm btn--primary" id="markWeekDoneBtn">
+                Mark Week Done
+              </button>
+              <button class="btn btn--sm btn--secondary" id="copyPromptBtn">
+                Copy Gemini Prompt
+              </button>
+            </div>
+          </div>
+
+          <div class="hash">
+            #TeamGoogle #GoogleStudentAmbassador #DaiSuSinhVienGoogle
+            #TeamGeminiVietnam
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+  </body>
+</html>
